@@ -1,0 +1,364 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --navy: #17264D;
+    --navy-dark: #0f1a36;
+    --navy-light: #223766;
+    --gold: #D1AD4F;
+    --gold-hover: #bfa044;
+    --gold-light: #f9f5e9;
+    --soft-bg: #F7F8FC;
+    --dark-text: #17264D;
+    --muted-text: #63718B;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    color: #17264D;
+    background-color: #F7F8FC;
+    overflow-x: hidden;
+  }
+}
+
+.font-mono-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.font-display {
+  font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+}
+
+/* Luxury Metallic Gold Gradient */
+.text-gold-gradient {
+  background: linear-gradient(135deg, #ECC867 0%, #D1AD4F 50%, #B89233 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Subtle FinTech Grid */
+.bg-fintech-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(23, 38, 77, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(23, 38, 77, 0.035) 1px, transparent 1px);
+}
+
+/* 3D Perspective & Hardware Terminal Styles */
+@media (min-width: 1025px) {
+  .terminal-perspective {
+    perspective: 1200px;
+    perspective-origin: 45% 45%;
+  }
+
+  .terminal-3d-tilt {
+    transform: rotateY(-14deg) rotateX(7.5deg) rotateZ(-1.8deg);
+    transform-style: preserve-3d;
+    transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .terminal-3d-tilt:hover {
+    transform: rotateY(-11deg) rotateX(5.5deg) rotateZ(-1.2deg);
+  }
+
+  .terminal-device-chassis {
+    transform-style: preserve-3d;
+  }
+}
+
+@media (max-width: 1024px) {
+  .terminal-perspective {
+    perspective: none !important;
+  }
+
+  .terminal-3d-tilt,
+  .terminal-3d-tilt:hover,
+  .terminal-device-chassis,
+  .terminal-3d-tilt * {
+    transform: none !important;
+    transform-style: flat !important;
+  }
+
+  /* Remove glare overlay on mobile to prevent foggy/blurry text */
+  .chassis-glass-glare {
+    display: none !important;
+  }
+}
+
+/* Realistic Hardware Tablet Chassis (Silver / Aluminum Chamfered Frame) */
+.terminal-device-chassis {
+  position: relative;
+  border-radius: 28px;
+  /* Premium aluminum / platinum bezel rim */
+  background: linear-gradient(135deg, #FFFFFF 0%, #E2E8F0 30%, #CBD5E1 70%, #94A3B8 100%);
+  padding: 7px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  box-shadow:
+    /* Specular highlight on top & left chamfer */
+    inset 0 1.5px 2px 0 rgba(255, 255, 255, 0.95),
+    inset 1.5px 0 2px 0 rgba(255, 255, 255, 0.8),
+    /* Inner dark frame shadow framing screen */
+    inset 0 0 0 1.5px rgba(15, 23, 42, 0.85),
+    /* Physical 3D thickness on bottom-right edges */
+    2px 3px 0 0 #B0BED1,
+    4px 6px 0 0 #94A3B8,
+    6px 9px 2px 0 rgba(71, 85, 105, 0.4),
+    /* Deep realistic floor / ambient shadows */
+    -15px 30px 50px -10px rgba(15, 23, 42, 0.35),
+    20px 45px 80px -15px rgba(23, 38, 77, 0.28),
+    0 55px 110px -25px rgba(23, 38, 77, 0.22);
+}
+
+/* Glass Screen Glare Reflection */
+.chassis-glass-glare {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.07) 0%, rgba(255, 255, 255, 0.02) 25%, transparent 50%);
+  pointer-events: none;
+}
+
+/* Soft Ground Ambient Shadow */
+.terminal-ground-shadow {
+  background: radial-gradient(ellipse at 50% 50%, rgba(23, 38, 77, 0.38) 0%, rgba(23, 38, 77, 0.12) 48%, transparent 75%);
+  filter: blur(24px);
+}
+
+/* Floating Card Shadows & Depth (Tilted in 3D Space) */
+.floating-card-shadow {
+  box-shadow: 
+    0 22px 45px -10px rgba(15, 23, 42, 0.22),
+    0 8px 18px -3px rgba(15, 23, 42, 0.12),
+    0 0 0 1px rgba(23, 38, 77, 0.05);
+}
+
+/* 3D Floating Card Keyframes with Parallax Z-Depth */
+@keyframes floatLayerA {
+  0%, 100% {
+    transform: translateZ(38px) translateY(0px);
+  }
+  50% {
+    transform: translateZ(44px) translateY(-5px);
+  }
+}
+
+@keyframes floatLayerB {
+  0%, 100% {
+    transform: translateZ(33px) translateY(0px);
+  }
+  50% {
+    transform: translateZ(39px) translateY(-6px);
+  }
+}
+
+@keyframes floatLayerC {
+  0%, 100% {
+    transform: translateZ(28px) translateY(0px);
+  }
+  50% {
+    transform: translateZ(34px) translateY(-4px);
+  }
+}
+
+.animate-float-card-1 {
+  animation: floatLayerA 5.5s ease-in-out infinite;
+}
+
+.animate-float-card-2 {
+  animation: floatLayerB 6.2s ease-in-out infinite 1.2s;
+}
+
+.animate-float-card-3 {
+  animation: floatLayerC 5.8s ease-in-out infinite 2.4s;
+}
+
+@media (max-width: 1024px) {
+  @keyframes floatLayerA {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-5px);
+    }
+  }
+
+  @keyframes floatLayerB {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-6px);
+    }
+  }
+
+  @keyframes floatLayerC {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+}
+
+/* Product Family Section & Glassmorphic 3D Showcase Styles */
+.product-glass-card {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.95);
+  box-shadow: 
+    0 24px 50px -12px rgba(23, 38, 77, 0.08),
+    0 6px 18px -2px rgba(23, 38, 77, 0.04),
+    inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.9);
+  transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.product-glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 
+    0 32px 65px -15px rgba(23, 38, 77, 0.14),
+    0 8px 24px -2px rgba(23, 38, 77, 0.06),
+    inset 0 1.5px 1.5px 0 rgba(255, 255, 255, 0.95);
+}
+
+/* 3D Glossy Sphere Styles for Bubble Markets */
+.bubble-sphere-green {
+  background: radial-gradient(circle at 32% 30%, #A7F3D0 0%, #10B981 40%, #047857 78%, #064E3B 100%);
+  box-shadow: 
+    inset -4px -4px 8px rgba(0, 0, 0, 0.45),
+    inset 3px 3px 6px rgba(255, 255, 255, 0.65),
+    0 10px 22px -3px rgba(16, 185, 129, 0.45);
+}
+
+.bubble-sphere-cyan {
+  background: radial-gradient(circle at 32% 30%, #BAE6FD 0%, #0EA5E9 40%, #0369A1 78%, #082F49 100%);
+  box-shadow: 
+    inset -4px -4px 8px rgba(0, 0, 0, 0.45),
+    inset 3px 3px 6px rgba(255, 255, 255, 0.65),
+    0 10px 22px -3px rgba(14, 165, 233, 0.45);
+}
+
+.bubble-sphere-gold {
+  background: radial-gradient(circle at 32% 30%, #FEF08A 0%, #D1AD4F 40%, #B48C28 78%, #71520F 100%);
+  box-shadow: 
+    inset -4px -4px 8px rgba(0, 0, 0, 0.45),
+    inset 3px 3px 6px rgba(255, 255, 255, 0.65),
+    0 10px 22px -3px rgba(209, 173, 79, 0.45);
+}
+
+.bubble-sphere-purple {
+  background: radial-gradient(circle at 32% 30%, #DDD6FE 0%, #8B5CF6 40%, #6D28D9 78%, #4C1D95 100%);
+  box-shadow: 
+    inset -4px -4px 8px rgba(0, 0, 0, 0.45),
+    inset 3px 3px 6px rgba(255, 255, 255, 0.65),
+    0 10px 22px -3px rgba(139, 92, 246, 0.45);
+}
+
+.bubble-sphere-coral {
+  background: radial-gradient(circle at 32% 30%, #FECDD3 0%, #F43F5E 40%, #BE123C 78%, #881337 100%);
+  box-shadow: 
+    inset -4px -4px 8px rgba(0, 0, 0, 0.45),
+    inset 3px 3px 6px rgba(255, 255, 255, 0.65),
+    0 10px 22px -3px rgba(244, 63, 94, 0.45);
+}
+
+/* Floating Animations for Product Visuals */
+@keyframes floatBuySignalAnim {
+  0%, 100% {
+    transform: translateY(0px) translateZ(24px);
+  }
+  50% {
+    transform: translateY(-7px) translateZ(30px);
+  }
+}
+
+@keyframes floatBubble1Anim {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.03);
+  }
+}
+
+@keyframes floatBubble2Anim {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(5px) scale(0.97);
+  }
+}
+
+@keyframes floatBubble3Anim {
+  0%, 100% {
+    transform: translateY(0px) scale(1);
+  }
+  50% {
+    transform: translateY(-5px) scale(1.02);
+  }
+}
+
+.animate-float-buysignal {
+  animation: floatBuySignalAnim 4.2s ease-in-out infinite;
+}
+
+.animate-bubble-1 {
+  animation: floatBubble1Anim 5.5s ease-in-out infinite;
+}
+
+.animate-bubble-2 {
+  animation: floatBubble2Anim 6.2s ease-in-out infinite 0.8s;
+}
+
+.animate-bubble-3 {
+  animation: floatBubble3Anim 5.8s ease-in-out infinite 1.5s;
+}
+
+/* Statistics Strip Dark Luxury Pill */
+.stats-pill-container {
+  background: linear-gradient(145deg, #091225 0%, #111E3A 50%, #091225 100%);
+  box-shadow: 
+    0 22px 50px -10px rgba(15, 23, 42, 0.35),
+    inset 0 1.5px 1.5px 0 rgba(209, 173, 79, 0.45),
+    inset 0 -1.5px 2px 0 rgba(0, 0, 0, 0.7);
+  border: 1px solid rgba(209, 173, 79, 0.3);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #F7F8FC;
+}
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-float-card-1,
+  .animate-float-card-2,
+  .animate-float-card-3 {
+    animation: none !important;
+  }
+  .terminal-3d-tilt {
+    transform: none !important;
+  }
+}
