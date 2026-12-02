@@ -16,11 +16,33 @@ import { WHITE_LABEL_CONTENT } from '../data/content';
 
 export default function WhiteLabel({ onOpenEnquiry }) {
   return (
-    <section id="white-label" className="py-24 bg-[#162447] text-white relative overflow-hidden">
-      {/* Background radial gold glow and dark grid */}
-      <div className="absolute inset-0 bg-grid-pattern-dark opacity-20 pointer-events-none" />
-      <div className="absolute top-0 right-1/4 w-[500px] h-[500px] bg-[#C9A84C]/10 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-10 w-[400px] h-[400px] bg-blue-950/40 rounded-full blur-3xl pointer-events-none" />
+    <section
+      id="white-label"
+      className="py-24 bg-gradient-to-b from-[#0E1935] via-[#132145] to-[#162447] text-white relative overflow-hidden"
+    >
+      {/* Clean Premium Deep Navy Background matching Product Family */}
+      <div className="absolute inset-0 bg-grid-pattern-dark opacity-[0.16] pointer-events-none" />
+      <div
+        className="absolute -top-24 left-1/2 -translate-x-1/2 w-[800px] h-[420px] pointer-events-none"
+        style={{
+          background: 'radial-gradient(ellipse at center, rgba(56, 189, 248, 0.12) 0%, rgba(37, 99, 235, 0.05) 50%, transparent 75%)',
+          filter: 'blur(50px)',
+        }}
+      />
+      <div
+        className="absolute bottom-0 left-[12%] w-[460px] h-[380px] pointer-events-none"
+        style={{
+          background: 'radial-gradient(circle, rgba(37, 99, 235, 0.12) 0%, transparent 70%)',
+          filter: 'blur(55px)',
+        }}
+      />
+      <div
+        className="absolute top-1/3 right-[10%] w-[440px] h-[360px] pointer-events-none"
+        style={{
+          background: 'radial-gradient(circle, rgba(56, 189, 248, 0.10) 0%, transparent 70%)',
+          filter: 'blur(55px)',
+        }}
+      />
 
       {/* Subtle Blue Candlestick Patterns on Both Sides (matching reference design) */}
       {/* Left Candlesticks */}
@@ -69,8 +91,8 @@ export default function WhiteLabel({ onOpenEnquiry }) {
           <div className="lg:col-span-7 flex flex-col items-start">
             
             {/* Label */}
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-[#C9A84C]/30 text-xs font-semibold text-[#C9A84C] tracking-wider uppercase mb-4">
-              <Building2 className="w-3.5 h-3.5" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/[0.06] border border-white/15 text-xs font-semibold text-slate-200 tracking-wider uppercase mb-4">
+              <Building2 className="w-3.5 h-3.5 text-[#D1AD4F]" />
               <span>{WHITE_LABEL_CONTENT.label}</span>
             </div>
 
@@ -84,15 +106,15 @@ export default function WhiteLabel({ onOpenEnquiry }) {
               {WHITE_LABEL_CONTENT.body}
             </p>
 
-            {/* Features List with Gold Accents */}
+            {/* Features List with Subtle Accents */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 w-full mb-10">
               {WHITE_LABEL_CONTENT.features.map((feature, idx) => (
                 <div
                   key={idx}
-                  className="flex items-start gap-3 p-3.5 rounded-xl bg-white/5 border border-white/10 hover:border-[#C9A84C]/40 transition-colors"
+                  className="flex items-start gap-3 p-3.5 rounded-xl bg-white/[0.05] border border-white/10 hover:border-white/25 transition-colors"
                 >
-                  <div className="w-5 h-5 rounded-full bg-[#C9A84C]/20 border border-[#C9A84C]/50 flex items-center justify-center flex-shrink-0 mt-0.5">
-                    <Check className="w-3 h-3 text-[#C9A84C]" />
+                  <div className="w-5 h-5 rounded-full bg-white/[0.08] border border-white/20 flex items-center justify-center flex-shrink-0 mt-0.5">
+                    <Check className="w-3 h-3 text-[#D1AD4F]" />
                   </div>
                   <span className="text-sm font-medium text-gray-200">
                     {feature}
@@ -104,7 +126,7 @@ export default function WhiteLabel({ onOpenEnquiry }) {
             {/* CTA Button */}
             <button
               onClick={onOpenEnquiry}
-              className="inline-flex items-center justify-center gap-3 px-8 py-4 rounded-xl font-semibold text-[#162447] bg-[#C9A84C] hover:bg-[#b8973b] active:scale-[0.98] transition-all shadow-[0_4px_20px_rgba(201,168,76,0.35)] hover:shadow-[0_6px_28px_rgba(201,168,76,0.45)] text-base group cursor-pointer"
+              className="inline-flex items-center justify-center gap-2.5 px-7 py-3.5 rounded-lg font-semibold text-[#162447] bg-[#D1AD4F] hover:bg-[#c29d3f] active:scale-[0.98] transition-all shadow-[0_8px_24px_rgba(7,13,28,0.35)] hover:shadow-[0_12px_28px_rgba(7,13,28,0.45)] text-sm sm:text-base group cursor-pointer"
             >
               <span>{WHITE_LABEL_CONTENT.ctaText}</span>
               <ArrowRight className="w-4 h-4 text-[#162447] group-hover:translate-x-1 transition-transform" />

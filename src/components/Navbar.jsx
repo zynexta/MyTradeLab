@@ -103,10 +103,10 @@ export default function Navbar({ onOpenWhiteLabel, onOpenAbout, onOpenBlog }) {
             <div className="hidden md:flex items-center gap-4">
               <a
                 href="#get-started"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-sm font-semibold text-white bg-[#17264D] hover:bg-[#0f1a36] active:scale-[0.98] transition-all shadow-[0_2px_8px_rgba(23,38,77,0.18)] hover:shadow-[0_4px_14px_rgba(23,38,77,0.25)] border border-[#17264D]"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-lg text-sm font-semibold text-white bg-[#17264D] hover:bg-[#0f1a36] active:scale-[0.98] transition-all shadow-[0_2px_8px_rgba(23,38,77,0.18)] hover:shadow-[0_4px_14px_rgba(23,38,77,0.25)] border border-[#17264D] group"
               >
-                Get started
-                <span className="text-[#D1AD4F] font-bold">→</span>
+                <span>Get started</span>
+                <span className="text-[#D1AD4F] font-bold group-hover:translate-x-1 transition-transform duration-200">→</span>
               </a>
             </div>
 
@@ -283,17 +283,17 @@ export default function Navbar({ onOpenWhiteLabel, onOpenAbout, onOpenBlog }) {
               <a
                 href="#get-started"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full py-3 px-4 rounded-xl text-center text-sm font-semibold text-white bg-[#17264D] hover:bg-[#0f1a36] active:scale-[0.99] transition-all shadow-[0_6px_16px_rgba(23,38,77,0.2)] flex items-center justify-center gap-2"
+                className="w-full py-3 px-4 rounded-lg text-center text-sm font-semibold text-white bg-[#17264D] hover:bg-[#0f1a36] active:scale-[0.98] transition-all shadow-[0_6px_16px_rgba(23,38,77,0.2)] flex items-center justify-center gap-2 group"
               >
                 <span>Get started</span>
-                <span className="text-[#D1AD4F] font-bold">→</span>
+                <span className="text-[#D1AD4F] font-bold group-hover:translate-x-1 transition-transform duration-200">→</span>
               </a>
               <button
                 onClick={() => {
                   setMobileMenuOpen(false);
                   onOpenWhiteLabel();
                 }}
-                className="w-full py-2.5 px-4 rounded-xl text-center font-semibold text-sm text-[#17264D] bg-[#F7F8FC] hover:bg-slate-100 transition-colors border border-slate-200/90 cursor-pointer"
+                className="w-full py-2.5 px-4 rounded-lg text-center font-semibold text-sm text-[#17264D] bg-[#F7F8FC] hover:bg-slate-100 active:scale-[0.98] transition-all border border-slate-200/90 cursor-pointer"
               >
                 Enquire White-label
               </button>

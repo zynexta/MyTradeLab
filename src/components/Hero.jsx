@@ -27,104 +27,9 @@ export default function Hero({ onStartFree }) {
         }}
       />
 
-      {/* 2. Sophisticated Diagonal Architectural Geometry (Light Blue-Grey & Soft Lines) */}
-      <div className="absolute inset-0 pointer-events-none z-0">
-        <svg
-          className="w-full h-full"
-          viewBox="0 0 1440 850"
-          preserveAspectRatio="none"
-          fill="none"
-        >
-          {/* Subtle light blue-grey primary diagonal architectural facet */}
-          <path
-            d="M 260 0 L 890 850 L 740 850 L 110 0 Z"
-            fill="rgba(235, 241, 250, 0.55)"
-          />
-
-          {/* Secondary architectural facet line */}
-          <line
-            x1="310"
-            y1="0"
-            x2="940"
-            y2="850"
-            stroke="rgba(210, 222, 240, 0.5)"
-            strokeWidth="1.2"
-          />
-
-          {/* Tertiary delicate hairline */}
-          <line
-            x1="335"
-            y1="0"
-            x2="965"
-            y2="850"
-            stroke="rgba(210, 222, 240, 0.25)"
-            strokeWidth="1"
-            strokeDasharray="6 6"
-          />
-
-          {/* Upper right faint diagonal band */}
-          <path
-            d="M 960 0 L 1440 480 L 1440 200 L 1240 0 Z"
-            fill="rgba(240, 245, 253, 0.6)"
-          />
-
-          {/* Fine subtle crosshair coordinate points (+) like Bloomberg/TradingView */}
-          <g stroke="rgba(23, 38, 77, 0.15)" strokeWidth="1">
-            <path d="M 220 145 L 230 145 M 225 140 L 225 150" />
-            <path d="M 680 120 L 690 120 M 685 115 L 685 125" />
-            <path d="M 620 460 L 630 460 M 625 455 L 625 465" />
-            <path d="M 1180 620 L 1190 620 M 1185 615 L 1185 625" />
-          </g>
-        </svg>
-      </div>
-
-      {/* 3. Top-Right Corner Navy & Luxury Gold Geometric Decoration */}
-      <div className="absolute top-0 right-0 w-32 sm:w-96 h-32 sm:h-96 pointer-events-none z-0 overflow-hidden">
-        <svg viewBox="0 0 380 380" className="w-full h-full" fill="none">
-          <defs>
-            <linearGradient id="goldGradientTR" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#FDE68A" />
-              <stop offset="35%" stopColor="#D1AD4F" />
-              <stop offset="70%" stopColor="#C9A84C" />
-              <stop offset="100%" stopColor="#997724" />
-            </linearGradient>
-          </defs>
-          {/* Deep Navy Diagonal Wedge */}
-          <path d="M 380 0 L 140 0 L 380 240 Z" fill="#17264D" />
-          {/* Inner Navy Facet Depth */}
-          <path d="M 380 0 L 195 0 L 380 185 Z" fill="#101932" />
-          {/* Polished Primary Gold Accent Line */}
-          <line x1="135" y1="0" x2="380" y2="245" stroke="url(#goldGradientTR)" strokeWidth="6" strokeLinecap="round" />
-          {/* Secondary Delicate Gold Hairline */}
-          <line x1="105" y1="0" x2="380" y2="275" stroke="rgba(209, 173, 79, 0.45)" strokeWidth="1.5" strokeDasharray="6 4" />
-        </svg>
-      </div>
-
-      {/* 4. Bottom-Left Corner Navy & Luxury Gold Geometric Decoration */}
-      <div className="absolute bottom-0 left-0 w-44 sm:w-[440px] h-40 sm:h-[360px] pointer-events-none z-0 overflow-hidden">
-        <svg viewBox="0 0 440 360" className="w-full h-full" fill="none">
-          <defs>
-            <linearGradient id="goldGradientBL" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stopColor="#FDE68A" />
-              <stop offset="35%" stopColor="#D1AD4F" />
-              <stop offset="70%" stopColor="#C9A84C" />
-              <stop offset="100%" stopColor="#997724" />
-            </linearGradient>
-          </defs>
-          {/* Deep Navy Diagonal Polygon */}
-          <path d="M 0 130 L 340 360 L 0 360 Z" fill="#17264D" />
-          {/* Inner Navy Facet Depth */}
-          <path d="M 0 200 L 255 360 L 0 360 Z" fill="#0E162B" />
-          {/* Polished Primary Gold Accent Line */}
-          <line x1="0" y1="126" x2="344" y2="360" stroke="url(#goldGradientBL)" strokeWidth="6" strokeLinecap="round" />
-          {/* Secondary Delicate Gold Hairline */}
-          <line x1="0" y1="96" x2="380" y2="360" stroke="rgba(209, 173, 79, 0.45)" strokeWidth="1.5" strokeDasharray="6 4" />
-        </svg>
-      </div>
-
-      {/* 5. Elegant Low-Opacity Vector Candlestick Graphics Around Hero Background */}
+      {/* 2. Elegant Low-Opacity Vector Candlestick Graphics Around Hero Background - Hidden on mobile */}
       {/* Candlestick Cluster Left (Behind Headline) */}
-      <div className="absolute left-3 sm:left-8 top-18 bottom-24 w-44 pointer-events-none opacity-[0.065] select-none z-0 flex items-center justify-between">
+      <div className="hidden sm:flex absolute left-3 sm:left-8 top-18 bottom-24 w-44 pointer-events-none opacity-[0.065] select-none z-0 items-center justify-between">
         {/* Candle 1 */}
         <div className="flex flex-col items-center h-48 justify-center">
           <div className="w-[1.5px] h-12 bg-[#17264D]" />
@@ -165,8 +70,8 @@ export default function Hero({ onStartFree }) {
         </div>
       </div>
 
-      {/* Candlestick Cluster Right (Behind Dashboard) */}
-      <div className="absolute right-6 sm:right-14 top-14 bottom-18 w-44 pointer-events-none opacity-[0.06] select-none z-0 flex items-center justify-between">
+      {/* Candlestick Cluster Right (Behind Dashboard) - Hidden on mobile */}
+      <div className="hidden sm:flex absolute right-6 sm:right-14 top-14 bottom-18 w-44 pointer-events-none opacity-[0.06] select-none z-0 items-center justify-between">
         <div className="flex flex-col items-center h-56 justify-center">
           <div className="w-[1.5px] h-12 bg-[#17264D]" />
           <div className="w-4.5 h-28 bg-[#17264D] rounded-xs" />
@@ -217,7 +122,7 @@ export default function Hero({ onStartFree }) {
               {/* Primary: Start for free → */}
               <button
                 onClick={onStartFree}
-                className="inline-flex items-center justify-center gap-2 px-6 py-2.5 sm:py-3 rounded-xl font-semibold text-white bg-[#17264D] hover:bg-[#0f1a36] active:scale-[0.98] transition-all shadow-[0_4px_16px_rgba(23,38,77,0.22)] hover:shadow-[0_6px_20px_rgba(23,38,77,0.28)] border border-[#17264D] text-sm sm:text-base group cursor-pointer"
+                className="inline-flex items-center justify-center gap-2 px-6 py-2.5 sm:py-3 rounded-lg font-semibold text-white bg-[#17264D] hover:bg-[#0f1a36] active:scale-[0.98] transition-all shadow-[0_4px_16px_rgba(23,38,77,0.22)] hover:shadow-[0_6px_20px_rgba(23,38,77,0.28)] border border-[#17264D] text-sm sm:text-base group cursor-pointer"
               >
                 <span>{HERO_CONTENT.primaryCTA}</span>
                 <span className="text-[#D1AD4F] font-bold group-hover:translate-x-1 transition-transform">→</span>
@@ -226,7 +131,7 @@ export default function Hero({ onStartFree }) {
               {/* Secondary: ▶ See how it works */}
               <a
                 href="#how-it-works"
-                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 rounded-xl font-semibold text-[#17264D] bg-white hover:bg-gray-50/90 active:scale-[0.98] transition-all border border-gray-200/90 shadow-[0_2px_8px_rgba(23,38,77,0.04)] text-sm sm:text-base group"
+                className="inline-flex items-center justify-center gap-2 px-5 py-2.5 sm:py-3 rounded-lg font-semibold text-[#17264D] bg-white hover:bg-gray-50/90 active:scale-[0.98] transition-all border border-gray-200/90 shadow-[0_2px_8px_rgba(23,38,77,0.04)] text-sm sm:text-base group"
               >
                 <div className="w-4.5 h-4.5 rounded-full border border-[#17264D]/20 flex items-center justify-center group-hover:border-[#D1AD4F] transition-colors">
                   <Play className="w-2 h-2 fill-[#17264D] text-[#17264D] ml-0.5 group-hover:fill-[#D1AD4F] group-hover:text-[#D1AD4F] transition-colors" />

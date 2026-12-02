@@ -16,18 +16,18 @@ export default function TradingDashboardPreview() {
   const [selectedTimeframe, setSelectedTimeframe] = useState('1D');
 
   return (
-    <div className="relative w-full max-w-xl lg:max-w-none mx-auto terminal-perspective select-none">
+    <div className="relative w-full max-w-xl lg:max-w-none mx-auto px-1.5 sm:px-0 terminal-perspective select-none">
       
       {/* Main 3D Tilted Hardware Terminal (Both 3D Floating Cards and Tablet Display in Same 3D Scene) */}
       <div className="relative z-10 terminal-3d-tilt">
         
         {/* 3 Floating Statistic Cards Tilted in 3D Perspective Above the Dashboard (Always 1 Row of 3 Cards) */}
         <div 
-          className="relative z-30 grid grid-cols-3 gap-1.5 xs:gap-2 sm:gap-3 mb-[-12px] xs:mb-[-16px] sm:mb-[-28px] px-1 sm:px-4 pointer-events-auto"
+          className="relative z-30 grid grid-cols-3 gap-1.5 xs:gap-2 sm:gap-3 lg:gap-3.5 mb-[-12px] xs:mb-[-16px] sm:mb-[-28px] lg:mb-[-32px] px-1 sm:px-4 lg:px-5 pointer-events-auto"
         >
           
           {/* Card 1: Portfolio value */}
-          <div className="bg-white rounded-lg xs:rounded-xl sm:rounded-2xl p-1.5 xs:p-2.5 sm:p-3.5 border border-gray-200/90 floating-card-shadow relative overflow-hidden animate-float-card-1 transition-all duration-300 group">
+          <div className="bg-white/75 backdrop-blur-xl rounded-lg xs:rounded-xl sm:rounded-xl p-1.5 xs:p-2.5 sm:p-3.5 lg:p-4 border border-white/90 floating-card-shadow relative overflow-hidden animate-float-card-1 transition-all duration-300 group">
             {/* Subtle green left accent bar */}
             <div className="absolute left-0 top-1.5 xs:top-2 sm:top-2.5 bottom-1.5 xs:bottom-2 sm:bottom-2.5 w-0.5 sm:w-1 rounded-r-full bg-[#10B981]" />
             
@@ -68,7 +68,7 @@ export default function TradingDashboardPreview() {
           </div>
 
           {/* Card 2: Active signals */}
-          <div className="bg-white rounded-lg xs:rounded-xl sm:rounded-2xl p-1.5 xs:p-2.5 sm:p-3.5 border border-gray-200/90 floating-card-shadow relative overflow-hidden animate-float-card-2 transition-all duration-300 group">
+          <div className="bg-white/75 backdrop-blur-xl rounded-lg xs:rounded-xl sm:rounded-xl p-1.5 xs:p-2.5 sm:p-3.5 lg:p-4 border border-white/90 floating-card-shadow relative overflow-hidden animate-float-card-2 transition-all duration-300 group">
             {/* Subtle blue left accent bar */}
             <div className="absolute left-0 top-1.5 xs:top-2 sm:top-2.5 bottom-1.5 xs:bottom-2 sm:bottom-2.5 w-0.5 sm:w-1 rounded-r-full bg-[#2563EB]" />
 
@@ -93,7 +93,7 @@ export default function TradingDashboardPreview() {
           </div>
 
           {/* Card 3: Win rate */}
-          <div className="bg-white rounded-lg xs:rounded-xl sm:rounded-2xl p-1.5 xs:p-2.5 sm:p-3.5 border border-gray-200/90 floating-card-shadow relative overflow-hidden animate-float-card-3 transition-all duration-300 group">
+          <div className="bg-white/75 backdrop-blur-xl rounded-lg xs:rounded-xl sm:rounded-xl p-1.5 xs:p-2.5 sm:p-3.5 lg:p-4 border border-white/90 floating-card-shadow relative overflow-hidden animate-float-card-3 transition-all duration-300 group">
             {/* Subtle gold left accent bar */}
             <div className="absolute left-0 top-1.5 xs:top-2 sm:top-2.5 bottom-1.5 xs:bottom-2 sm:bottom-2.5 w-0.5 sm:w-1 rounded-r-full bg-[#D1AD4F]" />
 
@@ -122,26 +122,26 @@ export default function TradingDashboardPreview() {
         <div className="terminal-device-chassis relative">
           
           {/* Tablet Front Camera / Ambient Sensor Notch */}
-          <div className="absolute top-1.5 left-1/2 -translate-x-1/2 w-2 h-2 rounded-full bg-[#1e293b] border border-white/30 z-30 pointer-events-none shadow-inner" />
+          <div className="absolute top-1 sm:top-1.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 sm:w-2 sm:h-2 rounded-full bg-[#1e293b] border border-white/30 z-30 pointer-events-none shadow-inner" />
           
-          <div className="bg-[#0A1224] rounded-[18px] sm:rounded-[22px] overflow-hidden border border-white/10 flex relative">
+          <div className="bg-[#0A1224] rounded-[9px] sm:rounded-[10px] overflow-hidden border border-white/10 flex relative">
             
             {/* Subtle Screen Glass Glare Sheen Overlay */}
             <div className="absolute inset-0 chassis-glass-glare pointer-events-none z-20" />
 
             {/* Left Vertical Navigation Sidebar */}
-            <div className="w-8 xs:w-9 sm:w-12 bg-[#080E1B] border-r border-white/10 flex flex-col items-center py-1.5 sm:py-2.5 justify-between flex-shrink-0 relative z-10">
+            <div className="w-7.5 xs:w-8.5 sm:w-12 lg:w-14 bg-[#080E1B] border-r border-white/10 flex flex-col items-center py-1 sm:py-2.5 lg:py-3.5 justify-between flex-shrink-0 relative z-10">
               {/* Logo Monogram */}
-              <div className="w-6 h-6 sm:w-7 sm:h-7 rounded-md sm:rounded-lg bg-white/5 border border-white/10 flex items-center justify-center p-0.5 shadow-xs">
+              <div className="w-5.5 h-5.5 sm:w-7 sm:h-7 lg:w-8 lg:h-8 rounded-md sm:rounded-lg bg-white/5 border border-white/10 flex items-center justify-center p-0.5 shadow-xs">
                 <img
                   src="/assets/mtl-monogram-white.png"
                   alt="MyTradeLab"
-                  className="w-3.5 h-3.5 sm:w-4 sm:h-4 object-contain"
+                  className="w-3 h-3 sm:w-4 sm:h-4 lg:w-4.5 lg:h-4.5 object-contain"
                 />
               </div>
 
               {/* Navigation Icons */}
-              <div className="flex flex-col items-center gap-2 sm:gap-2.5 text-gray-400">
+              <div className="flex flex-col items-center gap-1 sm:gap-2.5 lg:gap-3.5 text-gray-400">
                 <button
                   className="p-1 rounded-md text-white bg-white/10 hover:text-white transition-colors"
                   aria-label="Home"
@@ -181,14 +181,14 @@ export default function TradingDashboardPreview() {
             <div className="flex-1 flex flex-col min-w-0 relative z-10">
               
               {/* Top Controls Bar: Asset Selector & Timeframes */}
-              <div className="px-2.5 sm:px-3 py-1.5 sm:py-2 bg-[#0C1527] border-b border-white/10 flex items-center justify-between gap-1.5 sm:gap-2">
+              <div className="px-2 sm:px-3 lg:px-4 py-1.5 sm:py-2 lg:py-2.5 bg-[#0C1527] border-b border-white/10 flex items-center justify-between gap-1 sm:gap-2">
                 {/* Asset Tabs */}
-                <div className="flex items-center gap-2 xs:gap-2.5 sm:gap-3 text-xs font-bold">
+                <div className="flex items-center gap-1.5 xs:gap-2 sm:gap-3 text-xs font-bold">
                   {['BTC', 'ETH', 'EUR', 'NIFTY'].map((asset) => (
                     <button
                       key={asset}
                       onClick={() => setSelectedAsset(asset)}
-                      className={`relative py-0.5 transition-colors cursor-pointer text-[11px] sm:text-xs font-bold ${
+                      className={`relative py-0.5 transition-colors cursor-pointer text-[10px] sm:text-xs font-bold ${
                         selectedAsset === asset
                           ? 'text-white'
                           : 'text-slate-400 hover:text-white'
@@ -203,12 +203,12 @@ export default function TradingDashboardPreview() {
                 </div>
 
                 {/* Timeframe Pills */}
-                <div className="flex items-center gap-0.5 bg-[#131E33] p-0.5 rounded-md border border-white/10 text-[10px] sm:text-[11px] font-semibold">
+                <div className="flex items-center gap-0.5 bg-[#131E33] p-0.5 rounded-md border border-white/10 text-[9.5px] sm:text-[11px] font-semibold">
                   {['1D', '1W', '1M', '3M', '1Y'].map((tf) => (
                     <button
                       key={tf}
                       onClick={() => setSelectedTimeframe(tf)}
-                      className={`px-1.5 sm:px-2 py-0.5 rounded font-bold transition-all cursor-pointer ${
+                      className={`px-1 sm:px-2 py-0.5 rounded font-bold transition-all cursor-pointer ${
                         selectedTimeframe === tf
                           ? 'bg-white text-[#17264D] shadow-xs'
                           : 'text-slate-300 hover:text-white'
@@ -221,11 +221,11 @@ export default function TradingDashboardPreview() {
               </div>
 
               {/* Financial Candlestick Chart Area */}
-              <div className="relative p-2 sm:p-2.5 bg-[#080F1E] flex-1 min-h-[165px] sm:min-h-[185px] overflow-hidden">
+              <div className="relative p-1.5 sm:p-2.5 lg:p-3.5 bg-[#080F1E] flex-1 min-h-[115px] sm:min-h-[185px] lg:min-h-[250px] xl:min-h-[275px] overflow-hidden">
                 
                 {/* SVG Financial Chart */}
                 <svg
-                  className="w-full h-34 sm:h-38 overflow-visible"
+                  className="w-full h-24 sm:h-38 lg:h-52 xl:h-58 overflow-visible"
                   viewBox="0 0 540 190"
                   preserveAspectRatio="none"
                 >
@@ -415,14 +415,14 @@ export default function TradingDashboardPreview() {
                 </svg>
 
                 {/* Callout Price Tag Badge on Chart (Matching Reference) */}
-                <div className="absolute top-3.5 sm:top-5 right-3.5 sm:right-7 flex items-center gap-1.5 bg-[#10B981] text-white px-2.5 py-1 rounded-md text-xs sm:text-[13px] font-mono-num font-bold shadow-md border border-emerald-400/40">
+                <div className="absolute top-2.5 sm:top-5 right-9 sm:right-7 flex items-center gap-1.5 bg-[#10B981] text-white px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-md text-[10.5px] sm:text-[13px] font-mono-num font-bold shadow-md border border-emerald-400/40">
                   <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
                   <span>$94,480.20</span>
                 </div>
 
                 {/* Sample data label at bottom-right */}
-                <div className="absolute bottom-2 right-3">
-                  <span className="text-[10px] sm:text-[11px] font-semibold text-slate-200 bg-[#0C1527] border border-white/20 px-2 py-0.5 rounded-md shadow-xs">
+                <div className="absolute bottom-1.5 sm:bottom-2 right-2.5 sm:right-3">
+                  <span className="text-[9px] sm:text-[11px] font-semibold text-slate-200 bg-[#0C1527] border border-white/20 px-1.5 sm:px-2 py-0.5 rounded-md shadow-xs">
                     Sample data
                   </span>
                 </div>
@@ -430,8 +430,8 @@ export default function TradingDashboardPreview() {
               </div>
 
               {/* Bottom Technical Indicators Strip */}
-              <div className="px-2.5 sm:px-3 py-1.5 sm:py-2 bg-[#0C1527] border-t border-white/10 flex items-center justify-between text-xs text-slate-200 gap-2">
-                <div className="flex items-center gap-2 sm:gap-3.5 font-mono-num text-[11px] sm:text-xs font-semibold">
+              <div className="px-2 sm:px-3 py-1.5 sm:py-2 lg:py-2.5 bg-[#0C1527] border-t border-white/10 flex items-center justify-between text-xs text-slate-200 gap-1.5 sm:gap-2">
+                <div className="flex items-center gap-2 sm:gap-2.5 lg:gap-3 font-mono-num text-[10px] sm:text-[11px] font-semibold whitespace-nowrap">
                   <span className="text-slate-100">
                     RSI (14): 62.4 <span className="text-emerald-400 font-bold">[Bullish]</span>
                   </span>
@@ -444,7 +444,7 @@ export default function TradingDashboardPreview() {
                 </div>
 
                 {/* Gold Confidence Badge */}
-                <div className="text-[10.5px] sm:text-[11px] font-bold text-[#FDE047] bg-[#D1AD4F]/20 px-2 py-0.5 rounded border border-[#D1AD4F]/40 shadow-xs whitespace-nowrap">
+                <div className="text-[9.5px] sm:text-[11px] font-bold text-[#FDE047] bg-[#D1AD4F]/20 px-1.5 sm:px-2 py-0.5 rounded border border-[#D1AD4F]/40 shadow-xs whitespace-nowrap">
                   Confidence 94%
                 </div>
               </div>
